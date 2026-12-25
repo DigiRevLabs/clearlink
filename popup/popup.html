@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearLink</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-dot" id="statusDot"></span>
+          <div class="brand-stack">
+            <span class="brand-name">CLEARLINK</span>
+            <a class="brand-by" href="https://digirevlabs.com" target="_blank" rel="noopener noreferrer">by DigiRevLabs</a>
+          </div>
+        </div>
+        <button id="toggleMasterBtn" class="badge active" type="button">SHIELD ON</button>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="todayCount">0</span>
+          <span class="stat-lbl">STRIPPED TODAY</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="totalCount">0</span>
+          <span class="stat-lbl">ALL-TIME CLEANED</span>
+        </div>
+      </section>
+
+      <section class="tab-card">
+        <div class="card-top">
+          <span class="section-title">CURRENT TAB URL</span>
+          <span class="pill" id="tabStatusPill">CLEAN</span>
+        </div>
+        <div class="url-box" id="tabUrlPreview">Inspecting current tab...</div>
+        <div class="removed-tags hidden" id="removedTags"></div>
+        <div class="tab-actions">
+          <button id="copyTabBtn" class="btn-primary" type="button">Copy Clean URL</button>
+          <button id="allowlistBtn" class="btn-secondary" type="button">Pause on Site</button>
+        </div>
+      </section>
+
+      <div id="statusMsg" class="status hidden" role="status" aria-live="polite"></div>
+
+      <section class="section">
+        <div class="section-title">PASTE &amp; CLEAN ANY LINK</div>
+        <div class="input-row">
+          <input id="manualInput" class="input" type="url" placeholder="Paste Amazon, X, IG, or UTM link..." />
+          <button id="cleanManualBtn" class="btn-small" type="button">Clean</button>
+        </div>
+        <div id="manualResult" class="manual-result hidden"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">PROTECTION SETTINGS</div>
+        <div class="options-card">
+          <label class="toggle-row">
+            <span>Auto-Clean Copied Links (Ctrl/Cmd+C)</span>
+            <input type="checkbox" id="optCleanOnCopy" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Shorten Amazon URLs to /dp/ASIN</span>
+            <input type="checkbox" id="optShortAmazon" checked />
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>100% offline • Zero tracking</span>
+        <a class="footer-brand" href="https://digirevlabs.com" target="_blank" rel="noopener noreferrer">digirevlabs.com</a>
+      </footer>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

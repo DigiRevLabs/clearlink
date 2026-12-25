@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "ClearLink — Automatic Tracking Parameter Stripper",
+  "short_name": "ClearLink",
+  "version": "0.1.0",
+  "description": "Automatically strips utm_*, fbclid, gclid, igsh, si, Amazon ref tags, and 60+ tracking parameters on navigation and copy. 100% offline.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "tabs",
+    "contextMenus",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tracking_params",
+        "enabled": true,
+        "path": "rules/tracking-rules.json"
+      }
+    ]
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "ClearLink — Clean Tracking Links",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/copy-cleaner.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

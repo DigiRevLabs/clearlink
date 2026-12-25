@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "utm_cid",
+              "utm_reader",
+              "utm_name",
+              "utm_pubreferrer",
+              "utm_swu",
+              "fbclid",
+              "gclid",
+              "gbraid",
+              "wbraid",
+              "dclid",
+              "msclkid",
+              "twclid",
+              "ttclid",
+              "yclid",
+              "mc_cid",
+              "mc_eid",
+              "igsh",
+              "igshid",
+              "_hsenc",
+              "_hsmi",
+              "hsCtaTracking",
+              "mkt_tok",
+              "vero_id",
+              "vero_conv",
+              "oly_anon_id",
+              "oly_enc_id",
+              "rb_clickid",
+              "s_cid",
+              "wickedid",
+              "icid",
+              "ncid",
+              "sr_share",
+              "spm",
+              "scm",
+              "aff_platform",
+              "aff_trace_key"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "excludedRequestDomains": [
+        "accounts.google.com",
+        "login.microsoftonline.com",
+        "appleid.apple.com",
+        "checkout.stripe.com",
+        "paypal.com"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["si", "pp", "feature", "kw"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "requestDomains": ["youtube.com", "youtu.be", "open.spotify.com"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["s", "t", "ref_src", "ref_url", "mx"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "requestDomains": ["x.com", "twitter.com"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "pd_rd_r",
+              "pd_rd_w",
+              "pd_rd_wg",
+              "pf_rd_i",
+              "pf_rd_m",
+              "pf_rd_p",
+              "pf_rd_r",
+              "pf_rd_s",
+              "pf_rd_t",
+              "qid",
+              "sr",
+              "sprefix",
+              "crid",
+              "dib",
+              "dib_tag",
+              "keywords",
+              "ref",
+              "ref_",
+              "tag",
+              "linkCode",
+              "linkId",
+              "ascsubtag",
+              "psc",
+              "th"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "requestDomains": [
+        "amazon.com",
+        "amazon.ca",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.fr",
+        "amazon.in",
+        "amazon.co.jp",
+        "amazon.com.au"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["trk", "trkInfo", "lipi", "licu", "rcm", "trackingId"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": ["main_frame"],
+      "requestDomains": ["linkedin.com"]
+    }
+  }
+]

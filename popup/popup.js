@@ -130,6 +130,10 @@ els.allowlistBtn.addEventListener('click', async () => {
     showStatus(`Paused cleaning on ${currentHost}`);
   }
   await saveSettings();
+  await chrome.runtime.sendMessage({
+    type: 'CLEARLINK_SYNC_ALLOWLIST',
+    allowlistedDomains: settings.allowlistedDomains
+  });
   await refreshUI();
 });
 
@@ -171,3 +175,4 @@ els.optShortAmazon.addEventListener('change', async () => {
 });
 
 refreshUI();
+

@@ -49,14 +49,38 @@ async function recordCleaned(count, originalUrl, cleanedUrl, removedKeys) {
   await chrome.action.setBadgeBackgroundColor({ color: '#10b981' });
 }
 
+const ALLOWLIST_RULE_BASE_ID = 10000
+
+async function syncAllowlistDynamicRules(domains = []) {
+  const existing = await chrome.declarativeNetRequest.getDynamicRules()
+  const removeRuleIds = existing
+    .filter((r) => r.id >= ALLOWLIST_RULE_BASE_ID)
+    .map((r) => r.id)
+
+  const uniqueDomains = [...new Set((domains || []).map((d) => String(d).trim().toLowerCase()).filter(Boolean))]
+  const addRules = uniqueDomains.map((domain, idx) => ({
+    id: ALLOWLIST_RULE_BASE_ID + idx,
+    priority: 100,
+    action: { type: 'allow' },
+    condition: {
+      requestDomains: [domain],
+      resourceTypes: ['main_frame', 'sub_frame']
+    }
+  }))
+
+  await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules })
+}
+
 chrome.runtime.onInstalled.addListener(async () => {
   const existing = await chrome.storage.local.get(['clearlinkSettings', 'clearlinkStats']);
+  const settings = { ...DEFAULT_SETTINGS, ...(existing.clearlinkSettings || {}) };
   if (!existing.clearlinkSettings) {
     await chrome.storage.local.set({ clearlinkSettings: DEFAULT_SETTINGS });
   }
   if (!existing.clearlinkStats) {
     await chrome.storage.local.set({ clearlinkStats: DEFAULT_STATS });
   }
+  await syncAllowlistDynamicRules(settings.allowlistedDomains);
 
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
@@ -106,6 +130,12 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       return;
     }
 
+    if (msg.type === 'CLEARLINK_SYNC_ALLOWLIST') {
+      await syncAllowlistDynamicRules(msg.allowlistedDomains || []);
+      sendResponse({ ok: true });
+      return;
+    }
+
     if (msg.type === 'CLEARLINK_SET_ENABLED') {
       const enabled = !!msg.enabled;
       await chrome.declarativeNetRequest.updateEnabledRulesets(
@@ -130,3 +160,4 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   })();
   return true;
 });
+

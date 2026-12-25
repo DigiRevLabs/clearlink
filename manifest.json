@@ -2,11 +2,10 @@
   "manifest_version": 3,
   "name": "ClearLink — Automatic Tracking Parameter Stripper",
   "short_name": "ClearLink",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Automatically strips utm_*, fbclid, gclid, igsh, si, Amazon ref tags, and 60+ tracking parameters on navigation and copy. 100% offline.",
   "permissions": [
     "declarativeNetRequest",
-    "declarativeNetRequestFeedback",
     "storage",
     "tabs",
     "contextMenus",
@@ -51,3 +50,4 @@
     }
   ]
 }
+

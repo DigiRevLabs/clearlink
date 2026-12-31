@@ -29,11 +29,13 @@ const els = {
 let settings = { ...DEFAULT_SETTINGS };
 let currentTabResult = null;
 let currentHost = '';
+let statusTimer = null;
 
 function showStatus(msg) {
   els.statusMsg.textContent = msg;
   els.statusMsg.classList.remove('hidden');
-  setTimeout(() => els.statusMsg.classList.add('hidden'), 2400);
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => els.statusMsg.classList.add('hidden'), 2400);
 }
 
 async function refreshUI() {
@@ -161,6 +163,10 @@ els.cleanManualBtn.addEventListener('click', async () => {
     });
     await refreshUI();
   }
+});
+
+els.manualInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') els.cleanManualBtn.click();
 });
 
 els.optCleanOnCopy.addEventListener('change', async () => {
